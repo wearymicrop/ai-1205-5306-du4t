@@ -1,0 +1,124 @@
+{
+  "requests": [
+    {
+      "fleet_id": "FLEET-QH-SPLIT-01",
+      "route_code": "QH-HY",
+      "idempotency_key": "idem-split-01",
+      "keep_together": false,
+      "recycle_cap": 4,
+      "vehicles": [
+        {
+          "vehicle_id": "V-001",
+          "axle_t": 12.5,
+          "height_m": 4.4,
+          "kind": "NORMAL",
+          "require_reefer": true,
+          "latest_acceptable_arrival": "2026-12-02T08:30:00+00:00"
+        },
+        {
+          "vehicle_id": "V-002",
+          "axle_t": 13.0,
+          "height_m": 4.5,
+          "kind": "RECYCLE",
+          "require_hazmat": true,
+          "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"
+        },
+        {
+          "vehicle_id": "V-003",
+          "axle_t": 11.0,
+          "height_m": 4.2,
+          "kind": "RECYCLE",
+          "require_reefer": true,
+          "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"
+        },
+        {
+          "vehicle_id": "V-004",
+          "axle_t": 2.0,
+          "height_m": 1.9,
+          "kind": "NORMAL",
+          "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"
+        }
+      ]
+    },
+    {
+      "fleet_id": "FLEET-QH-TOGETHER-02",
+      "route_code": "QH-HY",
+      "idempotency_key": "idem-together-02",
+      "keep_together": true,
+      "vehicles": [
+        {
+          "vehicle_id": "V-101",
+          "axle_t": 10.0,
+          "height_m": 4.0,
+          "kind": "NORMAL",
+          "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"
+        },
+        {
+          "vehicle_id": "V-102",
+          "axle_t": 9.5,
+          "height_m": 3.9,
+          "kind": "NORMAL",
+          "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"
+        }
+      ]
+    },
+    {
+      "fleet_id": "FLEET-QH-QUARANTINE-03",
+      "route_code": "QH-HY",
+      "idempotency_key": "idem-quarantine-03",
+      "keep_together": false,
+      "recycle_cap": 1,
+      "vehicles": [
+        {
+          "vehicle_id": "V-201",
+          "axle_t": 12.0,
+          "height_m": 4.3,
+          "kind": "RECYCLE",
+          "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"
+        },
+        {
+          "vehicle_id": "V-202",
+          "axle_t": 12.0,
+          "height_m": 4.3,
+          "kind": "RECYCLE",
+          "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"
+        }
+      ]
+    },
+    {
+      "fleet_id": "FLEET-QH-OVERSUB-04",
+      "route_code": "QH-HY",
+      "idempotency_key": "idem-oversub-04",
+      "keep_together": false,
+      "vehicles": [
+        {"vehicle_id": "V-301", "axle_t": 13.5, "height_m": 4.5, "kind": "NORMAL", "require_hazmat": true, "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"},
+        {"vehicle_id": "V-302", "axle_t": 13.5, "height_m": 4.5, "kind": "NORMAL", "require_hazmat": true, "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"},
+        {"vehicle_id": "V-303", "axle_t": 13.5, "height_m": 4.5, "kind": "NORMAL", "require_hazmat": true, "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"},
+        {"vehicle_id": "V-304", "axle_t": 13.5, "height_m": 4.5, "kind": "NORMAL", "require_hazmat": true, "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"},
+        {"vehicle_id": "V-305", "axle_t": 13.5, "height_m": 4.5, "kind": "NORMAL", "require_hazmat": true, "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"},
+        {"vehicle_id": "V-306", "axle_t": 13.5, "height_m": 4.5, "kind": "NORMAL", "require_hazmat": true, "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"},
+        {"vehicle_id": "V-307", "axle_t": 13.5, "height_m": 4.5, "kind": "NORMAL", "require_hazmat": true, "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"},
+        {"vehicle_id": "V-308", "axle_t": 13.5, "height_m": 4.5, "kind": "NORMAL", "require_hazmat": true, "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"},
+        {"vehicle_id": "V-309", "axle_t": 13.5, "height_m": 4.5, "kind": "NORMAL", "require_hazmat": true, "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"},
+        {"vehicle_id": "V-310", "axle_t": 13.5, "height_m": 4.5, "kind": "NORMAL", "require_hazmat": true, "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"},
+        {"vehicle_id": "V-311", "axle_t": 13.5, "height_m": 4.5, "kind": "NORMAL", "require_hazmat": true, "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"},
+        {"vehicle_id": "V-312", "axle_t": 13.5, "height_m": 4.5, "kind": "NORMAL", "require_hazmat": true, "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"},
+        {"vehicle_id": "V-313", "axle_t": 13.5, "height_m": 4.5, "kind": "NORMAL", "require_hazmat": true, "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"},
+        {"vehicle_id": "V-314", "axle_t": 13.5, "height_m": 4.5, "kind": "NORMAL", "require_hazmat": true, "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"},
+        {"vehicle_id": "V-315", "axle_t": 13.5, "height_m": 4.5, "kind": "NORMAL", "require_hazmat": true, "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"},
+        {"vehicle_id": "V-316", "axle_t": 13.5, "height_m": 4.5, "kind": "NORMAL", "require_hazmat": true, "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"},
+        {"vehicle_id": "V-317", "axle_t": 13.5, "height_m": 4.5, "kind": "NORMAL", "require_hazmat": true, "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"},
+        {"vehicle_id": "V-318", "axle_t": 13.5, "height_m": 4.5, "kind": "NORMAL", "require_hazmat": true, "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"},
+        {"vehicle_id": "V-319", "axle_t": 13.5, "height_m": 4.5, "kind": "NORMAL", "require_hazmat": true, "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"},
+        {"vehicle_id": "V-320", "axle_t": 13.5, "height_m": 4.5, "kind": "NORMAL", "require_hazmat": true, "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"},
+        {"vehicle_id": "V-321", "axle_t": 13.5, "height_m": 4.5, "kind": "NORMAL", "require_hazmat": true, "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"},
+        {"vehicle_id": "V-322", "axle_t": 13.5, "height_m": 4.5, "kind": "NORMAL", "require_hazmat": true, "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"},
+        {"vehicle_id": "V-323", "axle_t": 13.5, "height_m": 4.5, "kind": "NORMAL", "require_hazmat": true, "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"},
+        {"vehicle_id": "V-324", "axle_t": 13.5, "height_m": 4.5, "kind": "NORMAL", "require_hazmat": true, "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"},
+        {"vehicle_id": "V-325", "axle_t": 13.5, "height_m": 4.5, "kind": "NORMAL", "require_hazmat": true, "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"},
+        {"vehicle_id": "V-326", "axle_t": 13.5, "height_m": 4.5, "kind": "NORMAL", "require_hazmat": true, "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"},
+        {"vehicle_id": "V-327", "axle_t": 13.5, "height_m": 4.5, "kind": "NORMAL", "require_hazmat": true, "latest_acceptable_arrival": "2026-12-02T09:30:00+00:00"}
+      ]
+    }
+  ]
+}

@@ -12,7 +12,7 @@ from pathlib import Path
 from typing import Any, Callable
 from urllib.parse import urlparse
 
-from .cli import FerryEngineBundle
+from .cli import FerryEngineBundle, _build_fleet_request
 from .crossing_query_exec.contracts import CrossingQuery
 from .strait_epoch_table.contracts import EpochConflictError
 from .typhoon_halt_revert.contracts import TyphoonAlert
@@ -105,6 +105,19 @@ def _handle_gc_sweep(bundle: FerryEngineBundle, body: dict[str, Any]) -> tuple[i
     return HTTPStatus.OK, rep.to_dict()
 
 
+def _handle_fleet_adjudicate(bundle: FerryEngineBundle, body: dict[str, Any]) -> tuple[int, dict[str, Any]]:
+    request = _build_fleet_request(body)
+    result = bundle.fleet_planner.adjudicate(request)
+    return HTTPStatus.OK, result.to_dict()
+
+
+def _handle_fleet_history(bundle: FerryEngineBundle, _body: dict[str, Any]) -> tuple[int, dict[str, Any]]:
+    return HTTPStatus.OK, {
+        "results": [r.to_dict() for r in bundle.fleet_planner.history(limit=20)],
+        "quarantine": [q.to_dict() for q in bundle.fleet_planner.quarantine_history(limit=20)],
+    }
+
+
 def _handle_parity_report(bundle: FerryEngineBundle, _body: dict[str, Any]) -> tuple[int, dict[str, Any]]:
     audit = bundle.parity.audit_and_record(
         all_slots=bundle.feeder.current_slots(),
@@ -120,11 +133,13 @@ ROUTE_DISPATCH_TABLE: dict[tuple[str, str], RouteHandler] = {
     ("GET", "/healthz"): _handle_healthz,
     ("GET", "/routes"): _handle_routes,
     ("GET", "/api/parity/report"): _handle_parity_report,
+    ("GET", "/api/fleet/history"): _handle_fleet_history,
     ("POST", "/api/delta/ingest"): _handle_delta_ingest,
     ("POST", "/api/epoch/publish"): _handle_epoch_publish,
     ("POST", "/api/search"): _handle_search,
     ("POST", "/api/typhoon/revert"): _handle_typhoon_revert,
     ("POST", "/api/gc/sweep"): _handle_gc_sweep,
+    ("POST", "/api/fleet/adjudicate"): _handle_fleet_adjudicate,
 }
 
 

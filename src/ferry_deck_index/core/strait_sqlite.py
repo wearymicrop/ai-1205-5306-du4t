@@ -136,6 +136,48 @@ class StraitWalRing:
                 recorded_at TEXT NOT NULL
             );
             """,
+            """
+            CREATE TABLE IF NOT EXISTS fleet_stowage_ledger (
+                ledger_seq INTEGER PRIMARY KEY AUTOINCREMENT,
+                fleet_id TEXT NOT NULL,
+                idempotency_key TEXT,
+                epoch_id TEXT NOT NULL,
+                config_hash TEXT NOT NULL,
+                state TEXT NOT NULL,
+                requested_vehicle_count INTEGER NOT NULL,
+                allocated_vehicle_count INTEGER NOT NULL,
+                result_json TEXT NOT NULL,
+                recorded_at TEXT NOT NULL,
+                UNIQUE(fleet_id, idempotency_key)
+            );
+            """,
+            """
+            CREATE TABLE IF NOT EXISTS fleet_berth_occupancy (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                fleet_id TEXT NOT NULL,
+                idempotency_key TEXT,
+                sailing_id TEXT NOT NULL,
+                deck_id TEXT NOT NULL,
+                occupied_berths INTEGER NOT NULL CHECK (occupied_berths >= 0),
+                epoch_id TEXT NOT NULL,
+                state TEXT NOT NULL,
+                recorded_at TEXT NOT NULL,
+                released_at TEXT
+            );
+            """,
+            """
+            CREATE TABLE IF NOT EXISTS fleet_quarantine_journal (
+                quarantine_seq INTEGER PRIMARY KEY AUTOINCREMENT,
+                fleet_id TEXT NOT NULL,
+                idempotency_key TEXT,
+                reason_code TEXT NOT NULL,
+                detail TEXT NOT NULL,
+                requested_berths INTEGER NOT NULL,
+                epoch_id TEXT NOT NULL,
+                config_hash TEXT NOT NULL,
+                recorded_at TEXT NOT NULL
+            );
+            """,
         )
         with self.wal_transaction() as conn:
             for ddl in statements:

@@ -14,6 +14,7 @@ from .crossing_query_exec.contracts import CrossingQuery
 from .crossing_query_exec.service import CrossingQueryExecService
 from .deck_dual_segments.service import DeckDualSegmentsService
 from .ferry_parity_log.service import FerryParityLogService
+from .fleet_stowage_planner import FleetBatchRequest, FleetStowagePlannerService, FleetVehicle
 from .stale_sailing_gc.service import StaleSailingGcService
 from .strait_epoch_table.service import StraitEpochTableService
 from .typhoon_halt_revert.contracts import TyphoonAlert
@@ -26,7 +27,7 @@ def _project_root() -> Path:
 
 
 class FerryEngineBundle:
-    """Wired 7-module runtime sharing a single StraitWalRing."""
+    """Wired 8-module runtime sharing a single StraitWalRing."""
 
     def __init__(self, db_path: str | Path, policy_path: str | Path, seed_path: str | Path) -> None:
         policy = json.loads(Path(policy_path).read_text(encoding="utf-8"))
@@ -36,7 +37,10 @@ class FerryEngineBundle:
         self.epoch_table = StraitEpochTableService(self.wal, policy)
         self.segments = DeckDualSegmentsService(self.epoch_table)
         self.query_exec = CrossingQueryExecService(self.epoch_table, self.segments)
-        self.typhoon = TyphoonHaltRevertService(self.epoch_table, self.segments)
+        self.fleet_planner = FleetStowagePlannerService(self.wal, self.epoch_table, self.segments)
+        self.typhoon = TyphoonHaltRevertService(
+            self.epoch_table, self.segments, fleet_planner=self.fleet_planner
+        )
         self.gc = StaleSailingGcService(self.epoch_table, self.segments)
         self.parity = FerryParityLogService(self.wal, self.epoch_table, self.segments)
 
@@ -169,6 +173,40 @@ def _cmd_degraded(bundle: FerryEngineBundle, root: Path) -> dict[str, Any]:
     }
 
 
+def _build_fleet_request(raw: dict[str, Any]) -> FleetBatchRequest:
+    vehicles = tuple(
+        FleetVehicle(
+            vehicle_id=str(v["vehicle_id"]),
+            axle_t=float(v["axle_t"]),
+            height_m=float(v["height_m"]),
+            kind=str(v.get("kind", "NORMAL")).upper(),  # type: ignore[arg-type]
+            require_reefer=bool(v.get("require_reefer", False)),
+            require_hazmat=bool(v.get("require_hazmat", False)),
+            latest_acceptable_arrival=v.get("latest_acceptable_arrival"),
+        )
+        for v in raw["vehicles"]
+    )
+    return FleetBatchRequest(
+        fleet_id=str(raw["fleet_id"]),
+        route_code=str(raw["route_code"]).upper(),
+        vehicles=vehicles,
+        keep_together=bool(raw.get("keep_together", False)),
+        recycle_cap=raw.get("recycle_cap"),
+        idempotency_key=raw.get("idempotency_key"),
+    )
+
+
+def _cmd_fleet(bundle: FerryEngineBundle, args: argparse.Namespace, root: Path) -> dict[str, Any]:
+    if args.request_file:
+        raw = json.loads(Path(args.request_file).read_text(encoding="utf-8"))
+    else:
+        raw = json.loads((root / "sample_data" / "fleet_stowage_requests.json").read_text(encoding="utf-8"))
+        if args.fleet_id:
+            raw = next(item for item in raw["requests"] if item["fleet_id"] == args.fleet_id)
+    request = _build_fleet_request(raw)
+    return bundle.fleet_planner.adjudicate(request).to_dict()
+
+
 def _cmd_search(args: argparse.Namespace, bundle: FerryEngineBundle) -> dict[str, Any]:
     q = CrossingQuery(
         query_id=args.query_id,
@@ -238,6 +276,10 @@ def build_cli_parser() -> argparse.ArgumentParser:
     p_rev.add_argument("--wave-height-m", type=float, default=4.5)
     p_rev.add_argument("--alert-start", default="2026-12-02T07:45:00+00:00")
     p_rev.add_argument("--alert-end", default="2026-12-02T11:00:00+00:00")
+
+    p_fleet = sub.add_parser("fleet", help="Adjudicate a whole-fleet batch stowage request")
+    p_fleet.add_argument("--request-file", default=None)
+    p_fleet.add_argument("--fleet-id", default=None)
     return parser
 
 
@@ -258,6 +300,8 @@ def main(argv: list[str] | None = None) -> int:
             out = _cmd_degraded(bundle, root)
         elif args.subcmd == "search":
             out = _cmd_search(args, bundle)
+        elif args.subcmd == "fleet":
+            out = _cmd_fleet(bundle, args, root)
         else:
             out = _cmd_typhoon_revert(args, bundle)
         print(json.dumps(out, ensure_ascii=False, indent=2))

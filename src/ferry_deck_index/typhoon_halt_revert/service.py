@@ -2,12 +2,15 @@
 
 from __future__ import annotations
 
-from typing import Optional
+from typing import TYPE_CHECKING, Optional
 
 from ..deck_dual_segments.service import DeckDualSegmentsService
 from ..strait_epoch_table.service import StraitEpochTableService
 from .contracts import HaltRevokeReceipt, RollbackPlan, TyphoonAlert
 from .halt_rollback import plan_typhoon_rollback
+
+if TYPE_CHECKING:
+    from ..fleet_stowage_planner.service import FleetStowagePlannerService
 
 
 class TyphoonHaltRevertService:
@@ -17,10 +20,13 @@ class TyphoonHaltRevertService:
         self,
         epoch_service: StraitEpochTableService,
         segment_service: DeckDualSegmentsService,
+        fleet_planner: "Optional[FleetStowagePlannerService]" = None,
     ) -> None:
         self._epoch_service = epoch_service
         self._segment_service = segment_service
+        self._fleet_planner = fleet_planner
         self._receipts: list[HaltRevokeReceipt] = []
+        self._last_halt_report = None
 
     def preview_plan(self, alert: TyphoonAlert, fallback_epoch_id: Optional[str] = None) -> RollbackPlan:
         """Compute impacted sailings and displaced berths without mutating WAL state."""
@@ -74,6 +80,11 @@ class TyphoonHaltRevertService:
             target_epoch_id=target,
             halted_sailings=frozenset(plan.impacted_sailings),
         )
+        # Halt rollback invalidates any fleet occupancy held on the revoked sailings and
+        # recomputes sailing-deck remainders so replays never double deduct.
+        halt_report = None
+        if self._fleet_planner is not None:
+            halt_report = self._fleet_planner.reconcile_halt(frozenset(plan.impacted_sailings))
         receipt = HaltRevokeReceipt(
             alert_id=alert.alert_id,
             corridor=alert.corridor,
@@ -86,7 +97,13 @@ class TyphoonHaltRevertService:
             overlaps_detected=tuple(ov.other_epoch_id for ov in transition.overlaps),
         )
         self._receipts.append(receipt)
+        self._last_halt_report = halt_report
         return receipt
+
+    @property
+    def last_halt_reconcile_report(self):
+        """Return the most recent fleet occupancy reconciliation report, if a planner is wired."""
+        return getattr(self, "_last_halt_report", None)
 
     def receipts(self) -> list[HaltRevokeReceipt]:
         return list(self._receipts)
