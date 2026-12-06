@@ -1,0 +1,10 @@
+[build-system]
+requires = []
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ferry_deck_index"
+version = "0.1.0"
+description = "Cross-strait Ro-Ro ferry deck slot incremental index publisher and typhoon halt rollback engine"
+requires-python = ">=3.11"
+dependencies = []

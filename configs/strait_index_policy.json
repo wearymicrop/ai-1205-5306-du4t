@@ -1,0 +1,12 @@
+{
+  "policy_version": "2026.12.ferry.1",
+  "epoch_ring_capacity": 16,
+  "rrf_k": 60,
+  "ips_position_power": 0.65,
+  "route_lane_weight": 0.55,
+  "capacity_lane_weight": 0.45,
+  "softmax_temperature": 1.10,
+  "typhoon_wind_halt_threshold": 8,
+  "typhoon_wave_halt_m": 3.5,
+  "default_top_k": 10
+}

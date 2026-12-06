@@ -1,0 +1,19 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "18406:8000"
+    environment:
+      FERRY_DECK_HOST: "0.0.0.0"
+      FERRY_DECK_PORT: "8000"
+      FERRY_DECK_DB_PATH: "/app/data/ferry_deck_index.db"
+      FERRY_DECK_POLICY_PATH: "/app/configs/strait_index_policy.json"
+      FERRY_DECK_SEED_PATH: "/app/sample_data/voyage_seed_deltas.json"
+    volumes:
+      - ferry_deck_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  ferry_deck_data:

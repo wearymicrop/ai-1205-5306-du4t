@@ -1,0 +1,35 @@
+[
+  {
+    "query_id": "FQ-NORM-01",
+    "route_code": "QH-HY",
+    "deck_zone": "MAIN_TRUCK",
+    "req_axle_t": 13.0,
+    "req_height_m": 4.4,
+    "require_reefer": true,
+    "require_hazmat": false,
+    "window_start": "2026-12-02T07:00:00+00:00",
+    "window_end": "2026-12-02T09:00:00+00:00"
+  },
+  {
+    "query_id": "FQ-NORM-02",
+    "route_code": "YT-DL",
+    "deck_zone": "LOWER_HOLD",
+    "req_axle_t": 10.5,
+    "req_height_m": 4.0,
+    "require_reefer": true,
+    "require_hazmat": false,
+    "window_start": "2026-12-02T08:00:00+00:00",
+    "window_end": "2026-12-02T10:00:00+00:00"
+  },
+  {
+    "query_id": "FQ-NORM-03",
+    "route_code": "QH-HY",
+    "deck_zone": null,
+    "req_axle_t": 2.0,
+    "req_height_m": 1.9,
+    "require_reefer": false,
+    "require_hazmat": false,
+    "window_start": "2026-12-02T07:30:00+00:00",
+    "window_end": "2026-12-02T08:30:00+00:00"
+  }
+]

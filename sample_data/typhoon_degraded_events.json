@@ -1,0 +1,56 @@
+{
+  "typhoon_alert": {
+    "alert_id": "TYPH-2026-14-KOINU",
+    "corridor": "QH-HY",
+    "wind_force": 10,
+    "wave_height_m": 4.8,
+    "alert_start": "2026-12-02T07:45:00+00:00",
+    "alert_end": "2026-12-02T11:30:00+00:00",
+    "reason": "琼州海峡十级阵风停航"
+  },
+  "bad_deltas": [
+    {
+      "sailing_id": "VOY-BAD-01",
+      "deck_id": "MAIN-TRUCK-A",
+      "seq_no": 1,
+      "op": "UPSERT",
+      "route_code": "QH-HY",
+      "port_pair": "HAIAN-XIUYING",
+      "deck_zone": "MAIN_TRUCK",
+      "vehicle_class": "HEAVY_FREIGHT",
+      "max_axle_t": -5.0,
+      "lane_height_m": 4.2,
+      "berth_total": 20,
+      "berth_free": 10,
+      "board_start": "2026-12-02T08:00:00+00:00",
+      "depart_end": "2026-12-02T08:30:00+00:00"
+    },
+    {
+      "sailing_id": "VOY-BAD-02",
+      "deck_id": "UPPER-CAR-B",
+      "seq_no": 1,
+      "op": "UPSERT",
+      "route_code": "YT-DL",
+      "port_pair": "YANTAI-DALIAN",
+      "deck_zone": "UPPER_CAR",
+      "vehicle_class": "PASSENGER_CAR",
+      "max_axle_t": 3.0,
+      "lane_height_m": 2.2,
+      "berth_total": 10,
+      "berth_free": 25,
+      "board_start": "2026-12-02T09:00:00+00:00",
+      "depart_end": "2026-12-02T08:30:00+00:00"
+    }
+  ],
+  "empty_query": {
+    "query_id": "FQ-DEG-EMPTY",
+    "route_code": "QH-HY",
+    "deck_zone": "MAIN_TRUCK",
+    "req_axle_t": 99.0,
+    "req_height_m": 8.5,
+    "require_reefer": true,
+    "require_hazmat": true,
+    "window_start": "2026-12-02T07:00:00+00:00",
+    "window_end": "2026-12-02T09:00:00+00:00"
+  }
+}
